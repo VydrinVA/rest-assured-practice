@@ -1,4 +1,4 @@
-package ru.vydrin.work.extensions;
+package ru.vydrin.work.youtrack.extensions;
 
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestWatcher;

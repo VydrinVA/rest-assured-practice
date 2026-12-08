@@ -1,8 +1,8 @@
-package ru.vydrin.work.test.api;
+package ru.vydrin.work.youtrack.test.api;
 
 import org.junit.jupiter.api.extension.ExtendWith;
-import ru.vydrin.work.extensions.TestResultLogger;
-import ru.vydrin.work.api.IssueApi;
+import ru.vydrin.work.youtrack.extensions.TestResultLogger;
+import ru.vydrin.work.youtrack.api.IssueApi;
 
 @ExtendWith(TestResultLogger.class)
 public abstract class ApiTest {

@@ -1,4 +1,4 @@
-package ru.vydrin.work.util;
+package ru.vydrin.work.youtrack.util;
 
 import java.io.IOException;
 import java.io.InputStream;

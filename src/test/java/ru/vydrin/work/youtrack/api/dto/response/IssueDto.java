@@ -1,4 +1,4 @@
-package ru.vydrin.work.api.dto.response;
+package ru.vydrin.work.youtrack.api.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 

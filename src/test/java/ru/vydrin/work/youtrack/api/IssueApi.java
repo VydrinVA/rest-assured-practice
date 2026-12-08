@@ -1,14 +1,14 @@
-package ru.vydrin.work.api;
+package ru.vydrin.work.youtrack.api;
 
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-import ru.vydrin.work.api.dto.request.CreateCommentRequest;
-import ru.vydrin.work.api.dto.request.CreateIssueRequest;
-import ru.vydrin.work.api.dto.request.UpdateIssueDescriptionRequest;
-import ru.vydrin.work.util.PropertiesManager;
+import ru.vydrin.work.youtrack.api.dto.request.CreateCommentRequest;
+import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
+import ru.vydrin.work.youtrack.api.dto.request.UpdateIssueDescriptionRequest;
+import ru.vydrin.work.youtrack.util.PropertiesManager;
 
 import java.util.Properties;
 

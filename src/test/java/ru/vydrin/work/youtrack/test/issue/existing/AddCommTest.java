@@ -1,13 +1,13 @@
-package ru.vydrin.work.test.issue.existing;
+package ru.vydrin.work.youtrack.test.issue.existing;
 
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import ru.vydrin.work.api.dto.response.ApiErrorDto;
-import ru.vydrin.work.api.dto.response.IssueCommentDto;
-import ru.vydrin.work.api.dto.request.CreateCommentRequest;
-import ru.vydrin.work.test.issue.existing.common.ExistingIssueTest;
+import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
+import ru.vydrin.work.youtrack.api.dto.response.IssueCommentDto;
+import ru.vydrin.work.youtrack.api.dto.request.CreateCommentRequest;
+import ru.vydrin.work.youtrack.test.issue.existing.common.ExistingIssueTest;
 
 import java.util.UUID;
 
