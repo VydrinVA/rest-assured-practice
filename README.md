@@ -3,9 +3,9 @@
 
 Негативные тест-кейсы: -, всего 7
 
-(ru.vydrin.work.issue).**CreateIssueTest** - тест-кейсы: создание задачи с корректными данными (+), создание задачи в несуществующий проект (-), создание задачи без описания (-)
+(ru.vydrin.work.youtrack.test.issue).**CreateIssueTest** - тест-кейсы: создание задачи с корректными данными (+), создание задачи в несуществующий проект (-), создание задачи без описания (-)
 
-(ru.vydrin.work.issue.existing).**AddCommTest** - тест-кейсы: добавление комментария к существующей задаче (+), добавление комментария к несуществующей задаче (-), добавление комментария без текста к существующей задаче (-)
+(ru.vydrin.work.issue.youtrack.test.existing).**AddCommTest** - тест-кейсы: добавление комментария к существующей задаче (+), добавление комментария к несуществующей задаче (-), добавление комментария без текста к существующей задаче (-)
 
 (-/-).**ChangeSummaryTest** - тест-кейсы: изменение описания существующей задачи (+), изменение описания несуществующей задачи (-)
 
@@ -15,13 +15,13 @@
 
 # Вспомогательные тестовые классы
 
-(ru.vydrin.work.common).**ApiTest** - абстрактный класс, содержит инициализацию IssueApi, используемого во всех тестах, а также используется для подключения ко всем тестам расширения с более подробным логированием
+(ru.vydrin.work.youtrack.test.common).**ApiTest** - абстрактный класс, содержит инициализацию IssueApi, используемого во всех тестах, а также используется для подключения ко всем тестам расширения с более подробным логированием
 
-(ru.vydrin.work.issue.existing.common).**ExistingIssueTest** - абстрактный класс, используемый как базовый для всех тестов с существующей задаче, задаёт создание задачи до теста и удаление - после
+(ru.vydrin.work.youtrack.test.issue.existing.common).**ExistingIssueTest** - абстрактный класс, используемый как базовый для всех тестов с существующей задаче, задаёт создание задачи до теста и удаление - после
 
 # DTO
 
-(ru.vydrin.work.issue.api.dto.request).**CreateCommentRequest** - dto запроса добавления сообщения
+(ru.vydrin.work.youtrack.api.dto.request).**CreateCommentRequest** - dto запроса добавления сообщения
 
 (-/-).**CreateIssueRequest** - dto запроса создания задачи
 
@@ -29,7 +29,7 @@
 
 (-/-).**UpdateIssueDescription** - dto запроса на обновление summary задачи
 
-(ru.vydrin.work.issue.api.dto.response).**ApiErrorDto** - dto для общей ошибки Api, игнорирует специфические для endpoints/методов поля (например, error_dev_description)
+(ru.vydrin.work.youtrack.api.dto.response).**ApiErrorDto** - dto для общей ошибки Api, игнорирует специфические для endpoints/методов поля (например, error_dev_description)
 
 (-/-).**IssueCommentDto** - dto ответа на добавление комментария к задаче
 
@@ -37,11 +37,17 @@
 
 # Вспомогательные классы
 
-(ru.vydrin.work.issue.api).**IssueApi** - класс, реализующий обращения к Api с адресом http://localhost:8888/issues/
+(ru.vydrin.work.youtrack.api).**IssueApi** - класс, реализующий обращения к Api с адресом http://localhost:8888/issues/
 
-(ru.vydrin.work.util).**PropertiesManager** - класс для получения данных из файла с параметрами (test.properties)
+(-/-).**IssueEndpoints** - статический класс со статичными полями, соответствующими используемым endpoint'ам
 
-(ru.vydrin.work.extensions).**TestResultLogger** - расширение JUnit для более подробного вывода информации о прохождении тестов
+(-/-).**RequestSpecs** - спецификации для запросов
+
+(-/-).**ResponseSpecs** - спецификации для ответов
+
+(ru.vydrin.work.youtrack.util).**PropertiesManager** - класс для получения данных из файла с параметрами (test.properties)
+
+(ru.vydrin.work.youtrack.extensions).**TestResultLogger** - расширение JUnit для более подробного вывода информации о прохождении тестов
 
 # Ресурсы
 
