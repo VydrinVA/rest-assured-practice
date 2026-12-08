@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import ru.vydrin.work.test.common.ApiTest;
+import ru.vydrin.work.test.api.ApiTest;
 import ru.vydrin.work.api.dto.response.ApiErrorDto;
 import ru.vydrin.work.api.dto.response.IssueDto;
 import ru.vydrin.work.test.issue.existing.common.ExistingIssueTest;

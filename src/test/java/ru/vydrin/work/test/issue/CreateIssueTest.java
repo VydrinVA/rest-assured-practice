@@ -4,7 +4,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import ru.vydrin.work.test.common.ApiTest;
+import ru.vydrin.work.test.api.ApiTest;
 import ru.vydrin.work.api.dto.request.CreateIssueRequest;
 import ru.vydrin.work.api.dto.request.ProjectRef;
 import ru.vydrin.work.api.dto.response.ApiErrorDto;

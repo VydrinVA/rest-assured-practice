@@ -1,4 +1,4 @@
-package ru.vydrin.work.test.common;
+package ru.vydrin.work.test.api;
 
 import org.junit.jupiter.api.extension.ExtendWith;
 import ru.vydrin.work.extensions.TestResultLogger;
