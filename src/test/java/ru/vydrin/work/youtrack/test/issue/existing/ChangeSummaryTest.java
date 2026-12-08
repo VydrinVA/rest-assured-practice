@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import ru.vydrin.work.youtrack.api.ResponseSpecs;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
 import ru.vydrin.work.youtrack.api.dto.request.UpdateIssueDescriptionRequest;
 import ru.vydrin.work.youtrack.test.issue.existing.common.ExistingIssueTest;
@@ -24,12 +25,12 @@ public class ChangeSummaryTest extends ExistingIssueTest {
 
         issueApi.changeSummary(createdIssue.id(), request)
                 .then()
-                .statusCode(200)
+                .spec(ResponseSpecs.status(200))
                 .body("description", equalTo(description));
 
         issueApi.getIssueById(createdIssue.id())
                 .then()
-                .statusCode(200)
+                .spec(ResponseSpecs.status(200))
                 .body("description", equalTo(description));
     }
 
@@ -42,7 +43,7 @@ public class ChangeSummaryTest extends ExistingIssueTest {
 
         Response response = issueApi.changeSummary(issueId, request);
 
-        response.then().statusCode(404);
+        response.then().spec(ResponseSpecs.status(404));
 
         ApiErrorDto error = response.as(ApiErrorDto.class);
 

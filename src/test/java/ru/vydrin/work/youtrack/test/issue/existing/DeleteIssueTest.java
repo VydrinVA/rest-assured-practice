@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import ru.vydrin.work.youtrack.api.ResponseSpecs;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
 import ru.vydrin.work.youtrack.test.issue.existing.common.ExistingIssueTest;
 
@@ -16,9 +17,9 @@ public class DeleteIssueTest extends ExistingIssueTest {
     public void shouldDeleteIssueWithCorrectId() {
         String issueId = createdIssue.id();
 
-        issueApi.deleteIssue(issueId).then().statusCode(200);
+        issueApi.deleteIssue(issueId).then().spec(ResponseSpecs.status(200));
 
-        issueApi.getIssueById(issueId).then().statusCode(404);
+        issueApi.getIssueById(issueId).then().spec(ResponseSpecs.status(404));
 
         createdIssue = null;
     }
@@ -28,7 +29,7 @@ public class DeleteIssueTest extends ExistingIssueTest {
     public void shouldReturn404ForNonexistentIssueId(String issueId) {
         Response response = issueApi.deleteIssue(issueId);
 
-        response.then().statusCode(404);
+        response.then().spec(ResponseSpecs.status(404));;
 
         ApiErrorDto error = response.as(ApiErrorDto.class);
 

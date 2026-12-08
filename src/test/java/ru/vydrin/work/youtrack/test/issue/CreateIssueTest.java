@@ -4,7 +4,8 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import ru.vydrin.work.youtrack.test.api.ApiTest;
+import ru.vydrin.work.youtrack.api.ResponseSpecs;
+import ru.vydrin.work.youtrack.test.common.ApiTest;
 import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
 import ru.vydrin.work.youtrack.api.dto.request.ProjectRef;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
@@ -34,7 +35,7 @@ public class CreateIssueTest extends ApiTest {
         try {
             Response response = issueApi.createIssue(request);
 
-            response.then().statusCode(200);
+            response.then().spec(ResponseSpecs.status(200));
 
             IssueDto createdIssue = response.as(IssueDto.class);
 
@@ -60,7 +61,7 @@ public class CreateIssueTest extends ApiTest {
     public void shouldReturn400ForWellFormedNonexistentProjectId(String projectId) {
         Response response = issueApi.createIssue(new CreateIssueRequest("asdf", new ProjectRef(projectId)));
 
-        response.then().statusCode(400);
+        response.then().spec(ResponseSpecs.status(400));
 
         ApiErrorDto error = response.as(ApiErrorDto.class);
 
@@ -80,7 +81,7 @@ public class CreateIssueTest extends ApiTest {
 
         Response response = issueApi.createIssue(request);
 
-        response.then().statusCode(400);
+        response.then().spec(ResponseSpecs.status(400));
 
         ApiErrorDto error = response.as(ApiErrorDto.class);
 

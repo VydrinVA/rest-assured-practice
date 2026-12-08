@@ -5,6 +5,7 @@ import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import io.restassured.specification.ResponseSpecification;
 import ru.vydrin.work.youtrack.api.dto.request.CreateCommentRequest;
 import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
 import ru.vydrin.work.youtrack.api.dto.request.UpdateIssueDescriptionRequest;
@@ -16,18 +17,8 @@ public class IssueApi {
 
     private final RequestSpecification requestSpec;
 
-    public IssueApi() {
-        Properties props = PropertiesManager.getTestProperties();
-
-        requestSpec = new RequestSpecBuilder()
-                .setBaseUri(props.getProperty("youtrack.url"))
-                .addHeader(
-                        "Authorization",
-                        "Bearer " + props.getProperty("youtrack.token")
-                )
-                .setAccept(ContentType.JSON)
-                .setContentType(ContentType.JSON)
-                .build();
+    public IssueApi(RequestSpecification requestSpec) {
+        this.requestSpec = requestSpec;
     }
 
     public Response createIssue(CreateIssueRequest request) {
@@ -40,7 +31,7 @@ public class IssueApi {
                 )
                 .body(request)
                 .when()
-                .post("/api/issues");
+                .post(IssueEndpoints.ISSUE);
     }
 
     public Response getIssues(int limit, int offset) {
@@ -50,7 +41,7 @@ public class IssueApi {
                 .queryParam("$top", limit)
                 .queryParam("$skip", offset)
                 .when()
-                .get("/api/issues");
+                .get(IssueEndpoints.ISSUE);
     }
 
     public Response getIssueById(String id) {
@@ -59,7 +50,7 @@ public class IssueApi {
                 .pathParam("issueId", id)
                 .queryParam("fields", "id,idReadable,summary,description")
                 .when()
-                .get("/api/issues/{issueId}");
+                .get(IssueEndpoints.ISSUE_BY_ID);
     }
 
     public Response changeSummary(String issueId, UpdateIssueDescriptionRequest request) {
@@ -73,7 +64,7 @@ public class IssueApi {
                 )
                 .body(request)
                 .when()
-                .post("/api/issues/{issueId}");
+                .post(IssueEndpoints.ISSUE_BY_ID);
     }
 
     public Response addComment(String issueId, CreateCommentRequest request) {
@@ -83,7 +74,7 @@ public class IssueApi {
                 .queryParam("fields", "id,text")
                 .body(request)
                 .when()
-                .post("/api/issues/{issueId}/comments");
+                .post(IssueEndpoints.COMMENTS);
     }
 
     public Response deleteIssue(String id) {
@@ -91,6 +82,6 @@ public class IssueApi {
                 .spec(requestSpec)
                 .pathParam("issueId", id)
                 .when()
-                .delete("/api/issues/{issueId}");
+                .delete(IssueEndpoints.ISSUE_BY_ID);
     }
 }

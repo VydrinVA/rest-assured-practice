@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
+import ru.vydrin.work.youtrack.api.ResponseSpecs;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
 import ru.vydrin.work.youtrack.api.dto.response.IssueCommentDto;
 import ru.vydrin.work.youtrack.api.dto.request.CreateCommentRequest;
@@ -22,7 +23,7 @@ public class AddCommTest extends ExistingIssueTest {
 
         Response response = issueApi.addComment(createdIssue.id(), request);
 
-        response.then().statusCode(200);
+        response.then().spec(ResponseSpecs.status(200));
 
         IssueCommentDto comment = response.as(IssueCommentDto.class);
 
@@ -42,7 +43,7 @@ public class AddCommTest extends ExistingIssueTest {
 
         Response response = issueApi.addComment(issueId, request);
 
-        response.then().statusCode(404);
+        response.then().spec(ResponseSpecs.status(404));
 
         ApiErrorDto error = response.as(ApiErrorDto.class);
 
@@ -59,7 +60,7 @@ public class AddCommTest extends ExistingIssueTest {
 
         Response response = issueApi.addComment(createdIssue.id(), request);
 
-       response.then().statusCode(400);
+       response.then().spec(ResponseSpecs.status(400));
 
         ApiErrorDto error = response.as(ApiErrorDto.class);
 

@@ -3,7 +3,7 @@ package ru.vydrin.work.youtrack.test.issue.existing.common;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import ru.vydrin.work.youtrack.test.api.ApiTest;
+import ru.vydrin.work.youtrack.test.common.ApiTest;
 import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
 import ru.vydrin.work.youtrack.api.dto.response.IssueDto;
 import ru.vydrin.work.youtrack.api.dto.request.ProjectRef;

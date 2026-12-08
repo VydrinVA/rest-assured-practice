@@ -6,7 +6,8 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import ru.vydrin.work.youtrack.test.api.ApiTest;
+import ru.vydrin.work.youtrack.api.ResponseSpecs;
+import ru.vydrin.work.youtrack.test.common.ApiTest;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
 import ru.vydrin.work.youtrack.api.dto.response.IssueDto;
 import ru.vydrin.work.youtrack.test.issue.existing.common.ExistingIssueTest;
@@ -21,7 +22,7 @@ public class GetIssueTest extends ApiTest {
     void shouldGetIssues() {
         Response response = issueApi.getIssues(20, 0);
 
-        response.then().statusCode(200);
+        response.then().spec(ResponseSpecs.status(200));
 
         List<IssueDto> issues = response.as(new TypeRef<>() {});
 
@@ -40,7 +41,7 @@ public class GetIssueTest extends ApiTest {
         void shouldGetIssueByValidId() {
             Response response = issueApi.getIssueById(createdIssue.id());
 
-            response.then().statusCode(200);
+            response.then().spec(ResponseSpecs.status(200));
 
             IssueDto issue = response.as(IssueDto.class);
 
@@ -62,7 +63,7 @@ public class GetIssueTest extends ApiTest {
         void shouldReturn404ForNonexistentIssueId(String testId) {
             Response response = issueApi.getIssueById(testId);
 
-            response.then().statusCode(404);
+            response.then().spec(ResponseSpecs.status(404));
 
             ApiErrorDto error = response.as(ApiErrorDto.class);
 
