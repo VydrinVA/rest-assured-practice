@@ -14,7 +14,7 @@ public final class RequestSpecs {
     public static RequestSpecification authorized() {
         Properties props = PropertiesManager.getTestProperties();
 
-        String token = System.getenv().getOrDefault("YOUTRACK_TOKEN", props.getProperty("youtrack.url"));
+        String token = System.getenv().getOrDefault("YOUTRACK_TOKEN", props.getProperty("youtrack.token"));
         String url = System.getenv().getOrDefault("YOUTRACK_URL", props.getProperty("youtrack.url"));
 
         if (token == null || token.isBlank())
