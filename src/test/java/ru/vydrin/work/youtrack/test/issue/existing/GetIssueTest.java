@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import ru.vydrin.work.youtrack.api.ResponseSpecs;
-import ru.vydrin.work.youtrack.test.issue.common.IssueApiTest;
+import ru.vydrin.work.youtrack.test.common.AuthorizedApiTest;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
 import ru.vydrin.work.youtrack.api.dto.response.IssueDto;
 import ru.vydrin.work.youtrack.test.issue.existing.common.ExistingIssueTest;
@@ -16,7 +16,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class GetIssueTest extends IssueApiTest {
+public class GetIssueTest extends AuthorizedApiTest {
 
     @Test
     void shouldGetIssues() {

@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import ru.vydrin.work.youtrack.api.ResponseSpecs;
-import ru.vydrin.work.youtrack.test.issue.common.IssueApiTest;
+import ru.vydrin.work.youtrack.test.common.AuthorizedApiTest;
 import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
 import ru.vydrin.work.youtrack.api.dto.request.ProjectRef;
 import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
@@ -17,7 +17,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class CreateIssueTest extends IssueApiTest {
+public class CreateIssueTest extends AuthorizedApiTest {
 
     private final Properties props = PropertiesManager.getTestProperties();
 
