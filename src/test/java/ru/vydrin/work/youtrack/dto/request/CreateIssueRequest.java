@@ -1,4 +1,4 @@
-package ru.vydrin.work.youtrack.api.dto.request;
+package ru.vydrin.work.youtrack.dto.request;
 
 public record CreateIssueRequest(String summary, ProjectRef project) {
 }

@@ -15,13 +15,17 @@
 
 # Вспомогательные тестовые классы
 
-(ru.vydrin.work.youtrack.test.common).**IssueApiTest** - абстрактный класс, содержит инициализацию IssueApi, используемого во всех тестах, а также используется для подключения ко всем тестам расширения с более подробным логированием
+(ru.vydrin.work.youtrack.test.base).**BaseTest** - абстрактный класс, базовый для всех тестовых классов. Используется для подключения ко всем тестам расширения с более подробным логированием и инициализации свойств.
 
-(ru.vydrin.work.youtrack.test.issue.existing.common).**ExistingIssueTest** - абстрактный класс, используемый как базовый для всех тестов с существующей задаче, задаёт создание задачи до теста и удаление - после
+(-/-).**AuthorizedApiTest** - абстрактный класс, содержит инициализацию RequestSpecs.
+
+(-/-).**AuthorizedIssueTest** - абстрактный класс, инициализирует IssueApi.
+
+(-/-).**ExistingIssueTest** - абстрактный класс, используемый как базовый для всех тестов с существующей задаче, задаёт создание задачи до теста и удаление - после
 
 # DTO
 
-(ru.vydrin.work.youtrack.api.dto.request).**CreateCommentRequest** - dto запроса добавления сообщения
+(ru.vydrin.work.youtrack.dto.request).**CreateCommentRequest** - dto запроса добавления сообщения
 
 (-/-).**CreateIssueRequest** - dto запроса создания задачи
 
@@ -29,7 +33,7 @@
 
 (-/-).**UpdateIssueDescription** - dto запроса на обновление summary задачи
 
-(ru.vydrin.work.youtrack.api.dto.response).**ApiErrorDto** - dto для общей ошибки Api, игнорирует специфические для endpoints/методов поля (например, error_dev_description)
+(ru.vydrin.work.youtrack.dto.response).**ApiErrorDto** - dto для общей ошибки Api, игнорирует специфические для endpoints/методов поля (например, error_dev_description)
 
 (-/-).**IssueCommentDto** - dto ответа на добавление комментария к задаче
 
@@ -41,7 +45,7 @@
 
 (-/-).**IssueEndpoints** - статический класс со статичными полями, соответствующими используемым endpoint'ам
 
-(-/-).**RequestSpecs** - спецификации для запросов
+(ru.vydrin.work.youtrack.common).**RequestSpecs** - спецификации для запросов
 
 (-/-).**ResponseSpecs** - спецификации для ответов
 

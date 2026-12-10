@@ -1,12 +1,11 @@
-package ru.vydrin.work.youtrack.test.issue.existing.common;
+package ru.vydrin.work.youtrack.test.base;
 
 import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import ru.vydrin.work.youtrack.test.common.AuthorizedApiTest;
-import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
-import ru.vydrin.work.youtrack.api.dto.response.IssueDto;
-import ru.vydrin.work.youtrack.api.dto.request.ProjectRef;
+import ru.vydrin.work.youtrack.dto.request.CreateIssueRequest;
+import ru.vydrin.work.youtrack.dto.response.IssueDto;
+import ru.vydrin.work.youtrack.dto.request.ProjectRef;
 import ru.vydrin.work.youtrack.util.PropertiesManager;
 
 import java.util.UUID;
@@ -14,7 +13,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-public abstract class ExistingIssueTest extends AuthorizedApiTest {
+public abstract class ExistingIssueTest extends AuthorizedIssueTest {
 
     protected IssueDto createdIssue;
 

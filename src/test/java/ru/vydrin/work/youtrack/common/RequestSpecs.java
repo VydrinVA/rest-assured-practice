@@ -1,4 +1,4 @@
-package ru.vydrin.work.youtrack.api;
+package ru.vydrin.work.youtrack.common;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;

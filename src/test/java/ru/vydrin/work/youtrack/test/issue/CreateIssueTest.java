@@ -4,12 +4,12 @@ import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
-import ru.vydrin.work.youtrack.api.ResponseSpecs;
-import ru.vydrin.work.youtrack.test.common.AuthorizedApiTest;
-import ru.vydrin.work.youtrack.api.dto.request.CreateIssueRequest;
-import ru.vydrin.work.youtrack.api.dto.request.ProjectRef;
-import ru.vydrin.work.youtrack.api.dto.response.ApiErrorDto;
-import ru.vydrin.work.youtrack.api.dto.response.IssueDto;
+import ru.vydrin.work.youtrack.common.ResponseSpecs;
+import ru.vydrin.work.youtrack.test.base.AuthorizedApiTest;
+import ru.vydrin.work.youtrack.dto.request.CreateIssueRequest;
+import ru.vydrin.work.youtrack.dto.request.ProjectRef;
+import ru.vydrin.work.youtrack.dto.response.ApiErrorDto;
+import ru.vydrin.work.youtrack.dto.response.IssueDto;
 import ru.vydrin.work.youtrack.util.PropertiesManager;
 
 import java.util.Properties;
