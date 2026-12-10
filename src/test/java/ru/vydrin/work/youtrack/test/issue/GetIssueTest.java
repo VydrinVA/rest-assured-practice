@@ -10,13 +10,14 @@ import ru.vydrin.work.youtrack.common.ResponseSpecs;
 import ru.vydrin.work.youtrack.test.base.AuthorizedApiTest;
 import ru.vydrin.work.youtrack.dto.response.ApiErrorDto;
 import ru.vydrin.work.youtrack.dto.response.IssueDto;
+import ru.vydrin.work.youtrack.test.base.AuthorizedIssueTest;
 import ru.vydrin.work.youtrack.test.base.ExistingIssueTest;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class GetIssueTest extends AuthorizedApiTest {
+public class GetIssueTest extends AuthorizedIssueTest {
 
     @Test
     void shouldGetIssues() {
